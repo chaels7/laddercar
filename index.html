@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a6dbff">
+<title>사다리차 받기</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322883a'/%3E%3Cpath d='M8 30 56 14' stroke='%23ffcf26' stroke-width='8'/%3E%3Cpath d='M10 34h14v14H10zM26 40h28v8H26z' fill='%23fff'/%3E%3Ccircle cx='19' cy='49' r='6' fill='%23243049'/%3E%3Ccircle cx='46' cy='49' r='6' fill='%23243049'/%3E%3C/svg%3E">
+<style>
+/* 나눔고딕 Bold에서 제목 글자만 추린 것 (assets/OFL.txt) */
+@font-face {
+  font-family: "Ladder";
+  src: url("assets/head.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --sky: #a6dbff;
+  --cream: #fffbf0;
+  --paper: #fdf3dc;
+  --ink: #243049;
+  --soft: #4a556e;
+  --sign: #1f3b87;
+  --go: #20863a;
+  --go-lip: #135c26;
+  --ladder: #ffcf26;
+  --ladder-lip: #d39a00;
+  --orange: #b04f05;
+  --road: #848b98;
+  --head: "Ladder", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --body: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Ladder", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 var(--body);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.3; margin: 0; }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--sign); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 4px solid var(--sign); outline-offset: 3px; box-shadow: 0 0 0 7px var(--ladder); }
+.wrap { width: min(100% - 32px, 1120px); margin: 0 auto; }
+
+/* 첫 화면 */
+.hero {
+  background:
+    radial-gradient(60% 50% at 82% 8%, rgba(255,255,255,.65), transparent 70%),
+    linear-gradient(var(--sky), #d4efff);
+}
+.hero .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "title" "picture" "get";
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 24px;
+  text-align: center;
+}
+.title { grid-area: title; }
+.title h1 {
+  display: inline-block;
+  background: var(--cream);
+  border-radius: 999px;
+  padding: 4px 34px 8px;
+  font-size: clamp(2.4rem, 11vw, 4.4rem);
+  box-shadow: 0 6px 0 rgba(36,48,73,.2);
+}
+.title p { margin-top: 12px; font: 700 1.02rem/1.5 var(--head); }
+.picture {
+  grid-area: picture;
+  margin: 0;
+  width: 100%;
+  max-width: 760px;
+  justify-self: center;
+  border: 6px solid #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 0 rgba(36,48,73,.16);
+}
+.picture img { width: 100%; }
+.get { grid-area: get; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 460px;
+  min-height: 96px;
+  padding: 14px 20px;
+  border-radius: 30px;
+  background: var(--go);
+  color: #fff;
+  font: 700 clamp(2rem, 9vw, 2.8rem)/1.2 var(--head);
+  text-decoration: none;
+  text-shadow: 0 2px 0 var(--go-lip);
+  box-shadow: 0 9px 0 var(--go-lip), 0 16px 24px rgba(19,92,38,.25);
+  transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.download svg { width: 68px; height: 52px; flex: none; }
+.download .beam { transform-origin: 56px 30px; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.download:hover { filter: brightness(1.08); }
+.download:hover .beam, .download:focus-visible .beam { transform: rotate(14deg); }
+.download:active { transform: translateY(7px); box-shadow: 0 2px 0 var(--go-lip); }
+.meta { font: 700 1.05rem/1.5 var(--head); margin-top: 6px; }
+.meta span { display: inline-block; }
+.notice {
+  width: 100%;
+  max-width: 560px;
+  background: var(--cream);
+  border: 3px solid var(--orange);
+  border-radius: 20px;
+  padding: 14px 18px;
+  text-align: left;
+}
+.notice strong { display: block; font: 700 1.2rem/1.5 var(--head); color: var(--orange); }
+
+.qr {
+  display: none;
+  align-items: center;
+  gap: 18px;
+  width: 100%;
+  max-width: 460px;
+  background: var(--cream);
+  border-radius: 24px;
+  padding: 14px 18px 14px 14px;
+  text-align: left;
+  box-shadow: 0 6px 0 rgba(36,48,73,.16);
+}
+.qr img { width: 148px; height: 148px; flex: none; background: #fff; border-radius: 12px; }
+.qr h2 { font-size: 1.15rem; }
+.qr p { font-size: .9rem; overflow-wrap: anywhere; }
+.qr a { display: inline-block; min-height: 44px; padding: 10px 0; }
+
+/* 첫 화면과 본문 사이의 길 */
+.road {
+  height: 44px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 44px, transparent 44px 80px) center / 100% 6px no-repeat,
+    var(--road);
+  border-top: 6px solid #e9ecf2;
+}
+
+/* 본문 */
+main { padding: 44px 0 20px; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+h2.sign {
+  display: inline-block;
+  background: var(--sign);
+  color: #fff;
+  border: 4px solid #fff;
+  border-radius: 10px;
+  padding: 4px 18px 6px;
+  font-size: 1.45rem;
+  box-shadow: 0 0 0 2px var(--sign), 0 6px 12px rgba(36,48,73,.2);
+  margin-bottom: 22px;
+}
+
+/* 설치 순서: 사다리를 따라 내려가며 읽음 */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; position: relative; }
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 4px;
+  width: 44px;
+  border: solid var(--ladder-lip);
+  border-width: 0 7px;
+  background: repeating-linear-gradient(transparent 0 16px, var(--ladder) 16px 24px);
+}
+.steps li { counter-increment: step; position: relative; padding: 0 0 26px 70px; min-height: 52px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 5px solid var(--ladder-lip);
+  font: 700 1.4rem/1 var(--head);
+}
+.steps h3 { font-size: 1.35rem; padding-top: 10px; margin-bottom: 4px; }
+
+.help {
+  margin-top: 28px;
+  background: var(--cream);
+  border-radius: 22px;
+  padding: 6px 20px;
+  box-shadow: 0 5px 0 rgba(36,48,73,.12);
+}
+details + details { border-top: 2px dashed #e3d3ab; }
+summary {
+  cursor: pointer;
+  font: 700 1.05rem/1.5 var(--head);
+  min-height: 56px;
+  padding: 15px 0;
+}
+details > div { padding-bottom: 16px; }
+details > div p + p { margin-top: 8px; }
+
+.voice {
+  margin-top: 28px;
+  background: #dff1ff;
+  border: 3px solid var(--sign);
+  border-radius: 22px;
+  padding: 18px 20px;
+}
+.voice h3 { font-size: 1.25rem; margin-bottom: 6px; }
+
+/* 확인할 것 */
+.honest { margin-bottom: 18px; }
+.honest strong { color: var(--orange); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+  padding: 12px 18px 12px 14px;
+  background: var(--cream);
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(36,48,73,.12);
+  transition: background-color .15s;
+}
+.checks input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 4px solid var(--soft);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+.checks input:checked {
+  border-color: var(--go);
+  background: var(--go) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath d='M7 19l8 8 15-17' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / cover;
+}
+.checks label.done { background: #e2f4dc; }
+.count { margin-top: 18px; font: 700 1.1rem/1.5 var(--head); }
+
+/* 게임 화면 */
+.shots { margin-top: 56px; }
+.shots ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+}
+.shots figure { margin: 0; background: #fff; padding: 6px 6px 0; border-radius: 18px; box-shadow: 0 6px 0 rgba(36,48,73,.14); }
+.shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: var(--sky); }
+.shots figcaption { font: 700 1rem/1.5 var(--head); padding: 10px 8px 12px; text-align: center; }
+
+footer { margin-top: 56px; background: var(--ink); color: #eef2fb; padding: 32px 0 40px; font-size: .95rem; }
+footer h2 { font-size: 1.2rem; margin-bottom: 8px; color: var(--ladder); }
+footer p + p { margin-top: 10px; }
+footer a { color: #fff; }
+footer summary { font-size: .95rem; margin-top: 14px; }
+.hash { font: 13px/1.7 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; word-break: break-all; }
+
+@media (min-width: 600px) {
+  .shots ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .hero .wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "title picture" "get picture";
+    grid-template-rows: auto auto;
+    align-content: center;
+    align-items: center;
+    column-gap: 40px;
+    min-height: min(640px, calc(100vh - 80px));
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+  .title { align-self: end; }
+  .get { align-self: start; }
+  .picture { transform: rotate(1.2deg); }
+  .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: start; }
+}
+@media (min-width: 960px) {
+  .shots ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .qr { display: flex; }
+}
+@media (max-width: 379px) {
+  .qr { flex-direction: column; text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .title, .picture, .get { animation: rise .55s cubic-bezier(.2,.9,.3,1.3) backwards; }
+  .picture { animation-delay: .08s; }
+  .get { animation-delay: .18s; }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="title">
+      <h1>사다리차</h1>
+      <p>이삿짐을 올리며 숫자와 한글을 만나는 게임<br>안드로이드 시험판<span id="version"></span></p>
+    </div>
+
+    <figure class="picture">
+      <img src="assets/menu.webp" width="1280" height="720" alt="게임 첫 화면. 아파트 단지 앞에 파란 사다리차가 서 있고, 아래에 이사하기, 차고, 색칠하기, 설정 버튼이 있다.">
+    </figure>
+
+    <div class="get">
+      <div class="notice" id="ios" role="alert" hidden>
+        <strong>이 기기에서는 실행할 수 없어요</strong>
+        아이폰과 아이패드에는 설치되지 않는 안드로이드 전용 앱이에요. 안드로이드 태블릿이나 휴대전화에서 이 주소를 열어 주세요.
+      </div>
+
+      <a class="download" id="download" href="https://github.com/chaels7/laddercar/releases/latest/download/laddercar.apk">
+        <svg viewBox="0 0 68 52" aria-hidden="true">
+          <g class="beam"><path d="M4 16 60 26" stroke="#ffcf26" stroke-width="8"/></g>
+          <rect x="54" y="24" width="6" height="14" fill="#243049"/>
+          <path d="M5 25h14a3 3 0 0 1 3 3v15H5z" fill="#fff"/>
+          <rect x="8" y="28" width="10" height="7" rx="1" fill="#a6dbff"/>
+          <rect x="24" y="35" width="40" height="8" fill="#fff"/>
+          <rect x="24" y="38" width="40" height="3" fill="#f5862a"/>
+          <circle cx="15" cy="43" r="7" fill="#243049" stroke="#fff" stroke-width="3"/>
+          <circle cx="52" cy="43" r="7" fill="#243049" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <span>APK 받기</span>
+      </a>
+      <p class="meta" id="meta" aria-live="polite" hidden></p>
+
+      <div class="qr" id="qr">
+        <img src="assets/qr.svg" width="148" height="148" alt="이 페이지 주소가 담긴 QR 코드">
+        <div>
+          <h2>태블릿 카메라로 찍으세요</h2>
+          <p><a href="https://chaels7.github.io/laddercar/">chaels7.github.io/laddercar</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="road" aria-hidden="true"></div>
+
+<main class="wrap">
+  <div class="cols">
+    <section aria-labelledby="h-install">
+      <h2 class="sign" id="h-install">설치하는 순서</h2>
+      <ol class="steps">
+        <li>
+          <h3>받기</h3>
+          <p>위의 <b>APK 받기</b>를 눌러요. 브라우저가 “유해할 수 있는 파일”이라고 물으면 <b>다운로드</b>(또는 <b>유지</b>)를 골라요.</p>
+        </li>
+        <li>
+          <h3>받은 파일 열기</h3>
+          <p>다 받으면 알림이나 <b>파일</b> 앱의 다운로드 폴더에서 <b>laddercar.apk</b>를 눌러요.</p>
+        </li>
+        <li>
+          <h3>“출처를 알 수 없는 앱” 허용</h3>
+          <p>안내가 뜨면 <b>설정</b>을 누르고 허용을 켠 뒤 뒤로 돌아와요. “이 출처 허용”처럼 기기마다 말이 조금 달라요.</p>
+        </li>
+        <li>
+          <h3>설치</h3>
+          <p><b>설치</b>를 누르면 끝이에요. 설치한 뒤에는 방금 켠 허용을 다시 꺼도 돼요.</p>
+        </li>
+      </ol>
+
+      <div class="help">
+        <details>
+          <summary>Play 프로텍트 경고가 뜨면</summary>
+          <div>
+            <p>이 앱은 앱 스토어를 거치지 않고, 개발용 서명만 되어 있어요. 그래서 Play 프로텍트가 “알 수 없는 앱”이라며 경고하거나 검사를 권할 수 있어요.</p>
+            <p>이 페이지에서 받은 파일이 맞다면 <b>세부정보 더보기</b>를 누른 뒤 <b>무시하고 설치</b>를 고르면 돼요(버튼 말은 기기마다 달라요). 이 앱은 기기의 권한을 하나도 요청하지 않아요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>설치가 아예 막히거나 안 될 때</summary>
+          <div>
+            <p><b>안드로이드 7.0 이상, 64비트(arm64)</b> 기기에서만 설치돼요. 오래되었거나 아주 저렴한 기기는 안 될 수 있어요.</p>
+            <p>삼성 기기에서 버튼 없이 막힌다면 설정에서 <b>보안 위험 자동 차단</b>을 찾아 잠시 끄고, 설치한 뒤 다시 켜 주세요.</p>
+            <p>받기가 끊기면 인터넷 연결을 확인한 뒤 다시 받아요.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="voice">
+        <h3>놀기 전에: 한국어 음성</h3>
+        <p>말소리가 나오려면 기기에 한국어 음성 데이터가 있어야 해요. 설정에서 <b>“텍스트 음성 변환”</b>을 검색해 <b>한국어 음성 데이터</b>를 설치해 주세요. 메뉴 이름은 제조사마다 달라요.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-check">
+      <h2 class="sign" id="h-check">이것만 봐 주세요</h2>
+      <p class="honest"><strong>이 시험판은 아직 실제 기기에서 한 번도 돌려 보지 않았어요.</strong> 아래를 확인하면서 눌러 표시해 주세요. 표시는 이 브라우저에 남아요.</p>
+      <ul class="checks">
+        <li><label><input type="checkbox" data-key="install"><span>설치가 되고 실행이 돼요</span></label></li>
+        <li><label><input type="checkbox" data-key="smooth"><span>화면이 끊기는 곳이 있는지 봤어요</span></label></li>
+        <li><label><input type="checkbox" data-key="voice"><span>한국어 음성이 나오고, 말이 끝난 뒤에 넘어가요</span></label></li>
+        <li><label><input type="checkbox" data-key="sound"><span>효과음이 너무 크거나 작지 않아요</span></label></li>
+        <li><label><input type="checkbox" data-key="buttons"><span>색칠하기의 색 버튼이 아이 손가락에 맞아요</span></label></li>
+        <li><label><input type="checkbox" data-key="lines"><span>무지개 왕 사다리차 선 그림이 칠하기에 너무 잘지 않아요</span></label></li>
+      </ul>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+  </div>
+
+  <section class="shots" aria-labelledby="h-shots">
+    <h2 class="sign" id="h-shots">게임 화면</h2>
+    <ul>
+      <li><figure>
+        <img src="assets/episode_quiz.webp" width="1280" height="720" loading="lazy" alt="몇 층을 더 올라가야 하는지 묻는 숫자 문제 화면">
+        <figcaption>몇 층 더 올라갈까</figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/episode_load.webp" width="2000" height="1200" loading="lazy" alt="이름표를 읽고 선풍기를 골라 싣는 화면">
+        <figcaption>이름을 읽고 짐 싣기</figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/stage5_ladder.webp" width="1280" height="720" loading="lazy" alt="25층 창문까지 사다리를 올리는 화면">
+        <figcaption>창문까지 사다리 올리기</figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/paint_parts.webp" width="1280" height="720" loading="lazy" alt="색 버튼으로 사다리차의 부분을 칠하는 화면">
+        <figcaption>색칠하기</figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/garage.webp" width="1280" height="720" loading="lazy" alt="모은 차들이 서 있는 차고 화면">
+        <figcaption>차고</figcaption>
+      </figure></li>
+      <li><figure>
+        <img src="assets/evolution_5.webp" width="1280" height="720" loading="lazy" alt="무지개 왕 사다리차로 변신한 화면">
+        <figcaption>사다리차의 변신</figcaption>
+      </figure></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>새 버전을 받을 때</h2>
+    <p>이 페이지에서 새 APK를 받아 그대로 설치하면 덮어쓰기가 되고, 진행한 것은 남아요.</p>
+    <p><b>앱을 지우면 진행한 것과 그린 그림이 모두 사라져요.</b></p>
+    <details id="hash-box" hidden>
+      <summary>파일 확인값 (SHA-256)</summary>
+      <div><p class="hash" id="hash"></p></div>
+    </details>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ua = navigator.userAgent;
+  // 아이패드는 자신을 Mac이라고 알리므로 터치 지점 수로 구별
+  var isApple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (isApple) {
+    $("ios").hidden = false;
+    $("download").hidden = true;
+  }
+  if (isApple || /Android/.test(ua)) $("qr").hidden = true;
+
+  // 크기와 날짜는 덤: 못 불러와도 받기 버튼은 그대로 동작
+  function showInfo(info) {
+    var built = new Date(info.built);
+    if (!info.size || isNaN(built)) return;
+    var size = document.createElement("span");
+    var when = document.createElement("span");
+    size.textContent = (info.size / 1e6).toFixed(1) + " MB";
+    when.textContent = built.toLocaleString("ko-KR", {
+      month: "long", day: "numeric", hour: "numeric", minute: "2-digit"
+    }) + "에 만듦";
+    $("meta").textContent = "";
+    $("meta").append(size, " · ", when);
+    $("meta").hidden = isApple;
+    if (info.version) $("version").textContent = " " + info.version;
+    if (info.sha256) {
+      $("hash").textContent = info.sha256;
+      $("hash-box").hidden = false;
+    }
+  }
+
+  fetch("info.json", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    })
+    .then(showInfo)
+    .catch(function () {});
+
+  var STORE = "laddercar-checks";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { saved = {}; }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checks input"));
+
+  function paint() {
+    var done = 0;
+    boxes.forEach(function (box) {
+      box.parentNode.classList.toggle("done", box.checked);
+      if (box.checked) done += 1;
+    });
+    $("count").textContent = done === boxes.length
+      ? "모두 확인했어요. 고맙습니다!"
+      : boxes.length + "가지 중 " + done + "가지 확인";
+  }
+
+  boxes.forEach(function (box) {
+    box.checked = saved[box.dataset.key] === true;
+    box.addEventListener("change", function () {
+      saved[box.dataset.key] = box.checked;
+      try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) { /* 저장을 막은 브라우저 */ }
+      paint();
+    });
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
